@@ -1,0 +1,15 @@
+# Gemini AI (Server-only — never expose in client bundles)
+GEMINI_API_KEY="GEMINI_API_KEY"
+GEMINI_MODEL="gemini-helium"
+
+# App URL (Injected automatically in AI Studio preview)
+APP_URL="http://localhost:3000"
+PORT=3000
+
+# Optional Supabase Configuration (Server)
+SUPABASE_URL=""
+SUPABASE_SERVICE_ROLE_KEY=""
+
+# Optional Supabase Configuration (Client - Vite public keys)
+VITE_SUPABASE_URL="`https://xkwltlcwsnvxdmqhhjkb.supabase.co`."
+VITE_SUPABASE_ANON_KEY="sb_publishable_jGSoSS2Li8uJl1mutHw-7w_mhGoQpRV"

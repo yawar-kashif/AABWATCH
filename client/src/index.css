@@ -1,0 +1,424 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --aab-bg: #040914;
+  --aab-bg-elevated: #081223;
+  --aab-surface: #0a162a;
+  --aab-surface-hover: #0f1f38;
+  --aab-border: rgba(148, 163, 184, 0.12);
+  --aab-border-strong: rgba(56, 189, 248, 0.24);
+  --aab-cyan: #22d3ee;
+  --aab-aqua: #06b6d4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--aab-bg);
+    color: #f1f5f9;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--aab-bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(6, 182, 212, 0.12), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 100% 0%, rgba(14, 165, 233, 0.06), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  button, a, select {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(34, 211, 238, 0.65);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature AABWATCH surface primitives */
+.aab-surface {
+  background: linear-gradient(180deg, rgba(11, 22, 42, 0.92) 0%, rgba(7, 15, 30, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    0 18px 40px -24px rgba(0, 0, 0, 0.75);
+}
+
+.aab-surface-subtle {
+  background: rgba(8, 17, 34, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.aab-surface-interactive {
+  background: linear-gradient(180deg, rgba(11, 22, 42, 0.92) 0%, rgba(7, 15, 30, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    0 14px 32px -22px rgba(0, 0, 0, 0.7);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.aab-surface-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.3);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 22px 44px -22px rgba(6, 182, 212, 0.22);
+}
+
+/* Tactile buttons */
+.aab-btn-primary {
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 55%, #0284c7 100%);
+  color: #030b16;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    0 10px 28px -10px rgba(6, 182, 212, 0.55);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+
+.aab-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    0 14px 34px -10px rgba(34, 211, 238, 0.65);
+  transform: translateY(-1px);
+}
+
+.aab-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+
+.aab-btn-secondary {
+  background: rgba(15, 31, 56, 0.65);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  transition: background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aab-btn-secondary:hover:not(:disabled) {
+  background: rgba(23, 45, 78, 0.85);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #ffffff;
+}
+
+.aab-btn-secondary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Polished form inputs */
+.aab-input {
+  background: rgba(5, 11, 23, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: #f1f5f9;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.aab-input::placeholder {
+  color: #64748b;
+}
+
+.aab-input:hover:not(:disabled) {
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.aab-input:focus {
+  outline: none;
+  border-color: rgba(34, 211, 238, 0.65);
+  background: rgba(6, 14, 29, 0.96);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+
+/* Subtle architectural grid backdrop */
+.aab-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Lightweight compositor-only entrance animations */
+@keyframes aabFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aabDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aabDotPulse {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.aab-fade-up {
+  animation: aabFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aab-fade-up-delay-1 {
+  animation: aabFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.aab-fade-up-delay-2 {
+  animation: aabFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+
+.aab-drawer-in {
+  animation: aabDrawerIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aab-typing-dot {
+  animation: aabDotPulse 1.2s ease-in-out infinite;
+}
+
+.aab-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.aab-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* React Bits Aurora Background Ribbons (GPU-composited) */
+@keyframes aabAuroraDrift1 {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) scale(1.12); }
+}
+
+@keyframes aabAuroraDrift2 {
+  0%, 100% { transform: translate3d(5%, 3%, 0) scale(1.06); }
+  50% { transform: translate3d(-8%, -6%, 0) scale(0.96); }
+}
+
+@keyframes aabAuroraDrift3 {
+  0%, 100% { transform: translate3d(0%, 0%, 0) rotate(0deg); }
+  50% { transform: translate3d(4%, -5%, 0) rotate(6deg); }
+}
+
+.aab-aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  will-change: transform;
+  opacity: 0.55;
+}
+
+.aab-aurora-1 {
+  top: -18%;
+  left: -10%;
+  width: 58vw;
+  height: 44vh;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, rgba(14, 116, 144, 0.08) 60%, transparent 100%);
+  animation: aabAuroraDrift1 16s ease-in-out infinite;
+}
+
+.aab-aurora-2 {
+  top: 4%;
+  right: -14%;
+  width: 52vw;
+  height: 48vh;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(2, 132, 199, 0.06) 62%, transparent 100%);
+  animation: aabAuroraDrift2 20s ease-in-out infinite;
+}
+
+.aab-aurora-3 {
+  bottom: -14%;
+  left: 22%;
+  width: 48vw;
+  height: 36vh;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(12, 74, 110, 0.04) 65%, transparent 100%);
+  animation: aabAuroraDrift3 18s ease-in-out infinite;
+}
+
+/* React Bits ShinyText sweep */
+@keyframes aabShinySweep {
+  0% { background-position: 120% 50%; }
+  100% { background-position: -120% 50%; }
+}
+
+.aab-shiny-text {
+  background: linear-gradient(
+    110deg,
+    rgba(224, 242, 254, 0.72) 25%,
+    #ffffff 45%,
+    #67e8f9 55%,
+    rgba(125, 211, 252, 0.75) 75%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aabShinySweep 6.5s linear infinite;
+}
+
+/* Subtle floating scroll indicator */
+@keyframes aabFloatSlow {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+.aab-float-slow {
+  animation: aabFloatSlow 2.4s ease-in-out infinite;
+}
+
+/* Dark civic styling for OpenStreetMap Leaflet tiles and controls */
+.aabwatch-map .leaflet-tile-pane {
+  filter: brightness(0.74) invert(1) contrast(1.1) hue-rotate(194deg) saturate(0.66);
+}
+
+.aabwatch-map .leaflet-container {
+  background: #061021;
+  font-family: var(--font-sans);
+}
+
+.aabwatch-map .leaflet-popup-content-wrapper {
+  background: rgba(8, 17, 34, 0.96);
+  backdrop-filter: blur(12px);
+  color: #f1f5f9;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8);
+}
+
+.aabwatch-map .leaflet-popup-content {
+  margin: 13px 15px;
+}
+
+.aabwatch-map .leaflet-popup-tip {
+  background: rgba(8, 17, 34, 0.96);
+  border-right: 1px solid rgba(56, 189, 248, 0.25);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.aabwatch-map .leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  padding: 6px 6px 0 0 !important;
+}
+
+.aabwatch-map .leaflet-popup-close-button:hover {
+  color: #ffffff !important;
+}
+
+.aabwatch-map .leaflet-control-zoom {
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.65) !important;
+}
+
+.aabwatch-map .leaflet-control-zoom a {
+  background: rgba(8, 17, 34, 0.92);
+  backdrop-filter: blur(8px);
+  color: #e2e8f0;
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.aabwatch-map .leaflet-control-zoom a:hover {
+  background: rgba(19, 40, 72, 0.95);
+  color: #22d3ee;
+}
+
+.aabwatch-map .leaflet-control-attribution {
+  background: rgba(4, 9, 20, 0.84);
+  backdrop-filter: blur(6px);
+  color: #94a3b8;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-top-left-radius: 6px;
+}
+
+.aabwatch-map .leaflet-control-attribution a {
+  color: #38bdf8;
+}
+
+/* Custom scrollbar for dark workspace */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+/* Native select option styling on dark surfaces */
+select option {
+  background-color: #081223;
+  color: #f1f5f9;
+}

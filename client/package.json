@@ -1,0 +1,29 @@
+{
+  "name": "aabwatch-client",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.js --port 5173",
+    "build": "vite build --config vite.config.js",
+    "preview": "vite preview --config vite.config.js --port 4173"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "axios": "^1.7.9",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "react-hot-toast": "^2.4.1",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.1.3",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.0"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "watch": [
+    "server.js",
+    "config",
+    "controllers",
+    "middleware",
+    "routes",
+    "services",
+    "utils"
+  ],
+  "ext": "js,mjs,json",
+  "ignore": [
+    "../client/**",
+    "client/**",
+    "../node_modules/**",
+    "node_modules/**",
+    "../dist/**",
+    "dist/**",
+    "../build/**",
+    "build/**",
+    "../.env*",
+    ".env*",
+    "nodemon.json",
+    "**/*.test.js",
+    "**/*.log"
+  ],
+  "delay": "300",
+  "signal": "SIGTERM",
+  "env": {
+    "NODE_ENV": "development",
+    "SERVE_CLIENT": "false"
+  }
+}

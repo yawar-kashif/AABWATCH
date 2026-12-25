@@ -1,0 +1,6 @@
+{
+  "name": "AABWATCH",
+  "description": "Karachi's Intelligent Water Response Network for reporting, analyzing, mapping, and resolving urban water incidents.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
